@@ -1,5 +1,5 @@
 # Build stage
-FROM node:24-alpine AS builder
+FROM node:25-alpine AS builder
 
 # App version from CI/CD (git tag)
 ARG APP_VERSION=0.1.0
@@ -42,7 +42,7 @@ ENV VITE_BASE_PATH=/__WIREMOCK_HUB_BASE__/
 RUN pnpm run build
 
 # Production stage
-FROM node:24-alpine AS production
+FROM node:25-alpine AS production
 
 WORKDIR /app
 
